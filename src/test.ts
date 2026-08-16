@@ -1,23 +1,23 @@
 import { describe, it } from "node:test";
 import assert from "node:assert";
-import { humanId, uniqueId, generatePool } from "./index.js";
+import { friendlyId, uniqueId, generatePool } from "./index.js";
 import { ADJECTIVES, NOUNS } from "./words.js";
 
-describe("humanId", () => {
+describe("friendlyId", () => {
   it("returns a string with three parts by default", () => {
-    const id = humanId();
+    const id = friendlyId();
     const parts = id.split("-");
     assert.strictEqual(parts.length, 3);
   });
 
   it("uses custom separator", () => {
-    const id = humanId({ separator: "_" });
+    const id = friendlyId({ separator: "_" });
     assert.ok(id.includes("_"));
     assert.ok(!id.includes("-"));
   });
 
   it("capitalizes words when requested", () => {
-    const id = humanId({ capitalize: true });
+    const id = friendlyId({ capitalize: true });
     const parts = id.split("-");
     for (const part of parts.slice(0, 2)) {
       assert.strictEqual(part[0], part[0].toUpperCase());
@@ -25,32 +25,32 @@ describe("humanId", () => {
   });
 
   it("omits adjective when addAdjective is false", () => {
-    const id = humanId({ addAdjective: false });
+    const id = friendlyId({ addAdjective: false });
     const parts = id.split("-");
     assert.strictEqual(parts.length, 2);
   });
 
   it("omits noun when addNoun is false", () => {
-    const id = humanId({ addNoun: false });
+    const id = friendlyId({ addNoun: false });
     const parts = id.split("-");
     assert.strictEqual(parts.length, 2);
   });
 
   it("omits number when addNumber is false", () => {
-    const id = humanId({ addNumber: false });
+    const id = friendlyId({ addNumber: false });
     const parts = id.split("-");
     assert.strictEqual(parts.length, 2);
     assert.ok(isNaN(Number(parts[1])));
   });
 
   it("uses forced adjective and noun", () => {
-    const id = humanId({ adjective: "happy", noun: "puppy" });
+    const id = friendlyId({ adjective: "happy", noun: "puppy" });
     assert.ok(id.startsWith("happy-puppy"));
   });
 
   it("respects number range", () => {
     for (let i = 0; i < 50; i++) {
-      const id = humanId({ minNumber: 10, maxNumber: 20 });
+      const id = friendlyId({ minNumber: 10, maxNumber: 20 });
       const num = parseInt(id.split("-").pop()!, 10);
       assert.ok(num >= 10 && num <= 20, `Expected 10-20, got ${num}`);
     }
@@ -59,7 +59,7 @@ describe("humanId", () => {
   it("generates different IDs across calls", () => {
     const ids = new Set<string>();
     for (let i = 0; i < 20; i++) {
-      ids.add(humanId());
+      ids.add(friendlyId());
     }
     assert.ok(ids.size > 15, "Expected mostly unique IDs");
   });

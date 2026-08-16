@@ -1,4 +1,4 @@
-# human-id
+# friendly-id
 
 > Generate memorable, human-readable identifiers. English **and** Bahasa Malaysia.
 
@@ -15,34 +15,34 @@ Zero runtime dependencies. TypeScript-first. Node 18+.
 ## Install
 
 ```bash
-npm install human-id
+npm install friendly-id
 ```
 
 ## Usage
 
 ```ts
-import { humanId, uniqueId, generatePool } from "human-id";
+import { friendlyId, uniqueId, generatePool } from "friendly-id";
 
 // Basic
-humanId();
+friendlyId();
 // => "swift-river-7391"
 
 // With options
-humanId({ separator: "_" });
+friendlyId({ separator: "_" });
 // => "brave_falcon_2104"
 
-humanId({ capitalize: true });
+friendlyId({ capitalize: true });
 // => "Golden-Leaf-8842"
 
-humanId({ addNumber: false });
+friendlyId({ addNumber: false });
 // => "quiet-ocean"
 
 // Force specific words
-humanId({ adjective: "happy", noun: "puppy" });
+friendlyId({ adjective: "happy", noun: "puppy" });
 // => "happy-puppy-4820"
 
 // Bahasa Malaysia words are included naturally
-humanId();
+friendlyId();
 // => "besar-sungai-1234"
 // => "indah-bunga-5678"
 // => "gagah-keris-9999"
@@ -50,7 +50,7 @@ humanId();
 
 ## API
 
-### `humanId(options?)`
+### `friendlyId(options?)`
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
@@ -66,7 +66,7 @@ humanId();
 
 ### `uniqueId(options?)`
 
-Same as `humanId`, but appends a base36 timestamp for near-guaranteed uniqueness.
+Same as `friendlyId`, but appends a base36 timestamp for near-guaranteed uniqueness.
 
 ```ts
 uniqueId();
@@ -85,7 +85,7 @@ generatePool(5);
 ### Word Lists
 
 ```ts
-import { ADJECTIVES, NOUNS } from "human-id";
+import { ADJECTIVES, NOUNS } from "friendly-id";
 
 console.log(ADJECTIVES.length); // 388
 console.log(NOUNS.length);      // 740
@@ -98,10 +98,10 @@ The library includes **~200 Bahasa Malaysia adjectives** and **~500 Bahasa Malay
 Fully typed. Definitions are generated automatically from source.
 
 ```ts
-import { humanId, HumanIdOptions } from "human-id";
+import { friendlyId, friendlyIdOptions } from "friendly-id";
 
-const opts: HumanIdOptions = { capitalize: true, separator: "_" };
-humanId(opts); // "Besar_Bunga_1234"
+const opts: friendlyIdOptions = { capitalize: true, separator: "_" };
+friendlyId(opts); // "Besar_Bunga_1234"
 ```
 
 ## Why?

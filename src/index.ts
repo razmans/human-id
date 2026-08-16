@@ -1,6 +1,6 @@
 import { NOUNS, ADJECTIVES } from "./words.js";
 
-export interface HumanIdOptions {
+export interface friendlyIdOptions {
   separator?: string;
   capitalize?: boolean;
   addAdjective?: boolean;
@@ -12,7 +12,7 @@ export interface HumanIdOptions {
   noun?: string;
 }
 
-export interface UniqueIdOptions extends HumanIdOptions {
+export interface UniqueIdOptions extends friendlyIdOptions {
   includeTimestamp?: boolean;
 }
 
@@ -28,7 +28,7 @@ function capitalizeWord(word: string): string {
   return word.charAt(0).toUpperCase() + word.slice(1);
 }
 
-export function humanId(options: HumanIdOptions = {}): string {
+export function friendlyId(options: friendlyIdOptions = {}): string {
   const {
     separator = "-",
     capitalize = false,
@@ -63,7 +63,7 @@ export function humanId(options: HumanIdOptions = {}): string {
 
 export function uniqueId(options: UniqueIdOptions = {}): string {
   const { includeTimestamp = true, ...rest } = options;
-  const base = humanId(rest);
+  const base = friendlyId(rest);
   if (!includeTimestamp) return base;
   const ts = Date.now().toString(36);
   return `${base}-${ts}`;
@@ -71,14 +71,14 @@ export function uniqueId(options: UniqueIdOptions = {}): string {
 
 export function generatePool(
   count: number,
-  options: HumanIdOptions = {},
+  options: friendlyIdOptions = {},
 ): string[] {
   const pool = new Set<string>();
   let attempts = 0;
   const maxAttempts = count * 100;
 
   while (pool.size < count && attempts < maxAttempts) {
-    pool.add(humanId(options));
+    pool.add(friendlyId(options));
     attempts++;
   }
 

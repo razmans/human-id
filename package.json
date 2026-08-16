@@ -1,5 +1,5 @@
 {
-  "name": "human-id",
+  "name": "friendly-id",
   "version": "1.0.0",
   "description": "Generate memorable, human-readable identifiers",
   "main": "dist/index.js",
