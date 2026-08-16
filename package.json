@@ -1,0 +1,37 @@
+{
+  "name": "human-id",
+  "version": "1.0.0",
+  "description": "Generate memorable, human-readable identifiers",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "type": "module",
+  "files": [
+    "dist/**/*",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "npm run build && node --test dist/test.js",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "id",
+    "identifier",
+    "human-readable",
+    "uuid",
+    "slug",
+    "random",
+    "generator",
+    "memorable"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0",
+    "@types/node": "^20.0.0"
+  }
+}
