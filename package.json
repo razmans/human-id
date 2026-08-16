@@ -1,5 +1,5 @@
 {
-  "name": "friendly-id",
+  "name": "@razmans/friendly-id",
   "version": "1.0.0",
   "description": "Generate memorable, human-readable identifiers",
   "main": "dist/index.js",

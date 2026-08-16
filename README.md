@@ -1,4 +1,4 @@
-# friendly-id
+# @razmans/friendly-id
 
 > Generate memorable, human-readable identifiers. English **and** Bahasa Malaysia.
 
@@ -15,13 +15,13 @@ Zero runtime dependencies. TypeScript-first. Node 18+.
 ## Install
 
 ```bash
-npm install friendly-id
+npm install @razmans/friendly-id
 ```
 
 ## Usage
 
 ```ts
-import { friendlyId, uniqueId, generatePool } from "friendly-id";
+import { friendlyId, uniqueId, generatePool } from "@razmans/friendly-id";
 
 // Basic
 friendlyId();
@@ -85,7 +85,7 @@ generatePool(5);
 ### Word Lists
 
 ```ts
-import { ADJECTIVES, NOUNS } from "friendly-id";
+import { ADJECTIVES, NOUNS } from "@razmans/friendly-id";
 
 console.log(ADJECTIVES.length); // 388
 console.log(NOUNS.length);      // 740
@@ -98,7 +98,7 @@ The library includes **~200 Bahasa Malaysia adjectives** and **~500 Bahasa Malay
 Fully typed. Definitions are generated automatically from source.
 
 ```ts
-import { friendlyId, friendlyIdOptions } from "friendly-id";
+import { friendlyId, friendlyIdOptions } from "@razmans/friendly-id";
 
 const opts: friendlyIdOptions = { capitalize: true, separator: "_" };
 friendlyId(opts); // "Besar_Bunga_1234"
